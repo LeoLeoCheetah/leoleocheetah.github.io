@@ -1,0 +1,112 @@
+---
+---
+@import "minima";
+
+:root {
+  --glass-bg: rgba(255, 255, 255, .50);
+  --glass-bg-strong: rgba(255, 255, 255, .72);
+  --glass-line: rgba(255, 255, 255, .62);
+  --glass-shadow: 0 8px 28px rgba(0, 0, 0, .05);
+  --hover-line: #111;
+}
+
+/* 其它页面默认底色：不加背景图 */
+body {
+  background-color: #fdfdfd;
+}
+
+/* 半透明标题栏 */
+.site-header {
+  background: rgba(255, 255, 255, .50);
+  -webkit-backdrop-filter: blur(16px) saturate(118%);
+  backdrop-filter: blur(16px) saturate(118%);
+  border-top: 0;
+  border-bottom: 1px solid var(--glass-line);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, .04);
+}
+.site-title,
+.site-title:visited { color: #222; text-decoration: none; }
+.site-nav .page-link { color: #333; }
+
+/* 半透明页脚 */
+.site-footer {
+  background: rgba(255, 255, 255, .38);
+  -webkit-backdrop-filter: blur(14px) saturate(115%);
+  backdrop-filter: blur(14px) saturate(115%);
+  border-top: 1px solid var(--glass-line);
+  margin-top: 40px;
+}
+
+/* 半透明内容面板 */
+.post,
+.home {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(18px) saturate(118%);
+  backdrop-filter: blur(18px) saturate(118%);
+  border: 1px solid var(--glass-line);
+  border-radius: 20px;
+  padding: 28px 32px;
+  margin-top: 28px;
+  box-shadow: var(--glass-shadow);
+  box-sizing: border-box;
+}
+
+/* 可点击卡片 */
+.home-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 14px;
+  margin: 18px 0 0;
+}
+.home-card {
+  display: block;
+  background: rgba(255, 255, 255, .46);
+  border: 1px solid var(--glass-line);
+  border-radius: 14px;
+  padding: 18px 18px 16px;
+  color: inherit;
+  text-decoration: none;
+  -webkit-backdrop-filter: blur(14px) saturate(115%);
+  backdrop-filter: blur(14px) saturate(115%);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, .04);
+  transition: background .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+
+/* 鼠标悬停：黑色边框、不发光、内部更实 */
+.home-card:hover {
+  background: var(--glass-bg-strong);
+  border-color: var(--hover-line);
+  box-shadow: none;
+  transform: translateY(-2px);
+  outline: none;
+}
+
+/* 键盘聚焦也保持清晰的黑色描边 */
+.home-card:focus-visible {
+  background: var(--glass-bg-strong);
+  border-color: var(--hover-line);
+  box-shadow: none;
+  outline: 2px solid var(--hover-line);
+  outline-offset: 3px;
+}
+
+.home-card h3 { margin: 0 0 6px; font-size: 18px; font-weight: 600; color: #222; }
+.home-card p { margin: 0; color: #5a5a5a; font-size: 14.5px; line-height: 1.75; }
+.home-card .tag {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 12px;
+  color: #b35c00;
+  border: 1px solid rgba(229, 213, 187, .9);
+  border-radius: 999px;
+  padding: 2px 10px;
+  background: rgba(255, 255, 255, .30);
+}
+
+@media (max-width: 600px) {
+  .post,
+  .home {
+    padding: 20px 18px;
+    border-radius: 16px;
+  }
+}
